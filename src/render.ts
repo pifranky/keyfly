@@ -73,7 +73,17 @@ export function render(world: World, width: number, color = true): string[] {
   if (!detail || textWidth(`keyfly · ${detail}`) + textWidth(ending) <= width) {
     parts.unshift("keyfly");
   }
-  const status = fitText(parts.join(" · "), Math.max(0, width - textWidth(ending))) + ending;
+  // Drop whole trailing parts rather than cutting one in half (no dangling "·").
+  const room = Math.max(0, width - textWidth(ending));
+  let joined = "";
+  for (const part of parts) {
+    const next = joined ? `${joined} · ${part}` : part;
+    if (textWidth(next) > room) {
+      break;
+    }
+    joined = next;
+  }
+  const status = (joined || fitText(parts[0] ?? "", room)) + ending;
   lines.push(color ? style(status, "2") : status);
   return lines;
 }

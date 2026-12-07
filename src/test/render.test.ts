@@ -71,3 +71,15 @@ test("wide Unicode input reserves terminal cells and cannot overfill the prompt"
     assert.ok(textWidth(strip(render(world, width, false)[4])) <= width);
   }
 });
+
+test("a crowded status line drops whole parts instead of leaving a dangling separator", () => {
+  let world = type(createWorld(62, 1), "watch it walk!");
+  world = step(world, 1000).world;
+  assert.equal(world.flies.length, 2);
+  for (const width of [40, 50, 62]) {
+    const status = strip(render(resizeWorld(world, width), width)[5]);
+    assert.doesNotMatch(status, /· ·|· $/, `width ${width}: ${status}`);
+    assert.match(status, /esc to quit$/);
+    assert.ok(textWidth(status) <= width);
+  }
+});

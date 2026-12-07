@@ -6,6 +6,11 @@ A tiny fly walks a six-legged gait across your prompt. Each keypress nudges one 
 npx github:pifranky/keyfly
 ```
 
+<p>
+  <img src="docs/keyfly-two-flies.png" alt="keyfly: two flies on a prompt; the second one is mid wing-buzz after stumbling on a repeated key" width="420">
+  <img src="docs/keyfly-egg.png" alt="keyfly: one fly walking, with an egg laid at the cursor that hatches in 29 seconds" width="420">
+</p>
+
 There is no npm release yet; run it straight from GitHub. It needs Node 18+ and an interactive terminal at least 40 columns wide, has no runtime dependencies, and works on macOS, Linux, and Windows Terminal. The GitHub install builds `dist/` through `prepare`.
 
 ```text
